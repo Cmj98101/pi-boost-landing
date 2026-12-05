@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { ReportKitForm } from "@/components/LeadForms";
-import { REPORT_KIT } from "@/lib/leads";
+import { LEAD_MAGNETS, REPORT_KIT } from "@/lib/leads";
 
 const PAGE_URL = REPORT_KIT.path;
 const TITLE = "Free Surveillance Report Template for Private Investigators";
@@ -74,16 +74,12 @@ const FAQ = [
 
 function KitCover() {
   return (
-    <div className="mx-auto -mt-2 mb-6 w-40 rotate-[-3deg] rounded-md bg-primary p-4 text-left shadow-layered-strong">
-      <p className="text-[9px] font-semibold uppercase tracking-widest text-white/60">Free PDF</p>
-      <p className="mt-2 text-sm font-semibold leading-tight text-white">The Surveillance Report Kit</p>
-      <div className="mt-3 space-y-1">
-        <div className="h-1 w-full rounded bg-white/20" />
-        <div className="h-1 w-4/5 rounded bg-white/20" />
-        <div className="h-1 w-3/5 rounded bg-white/20" />
-      </div>
-      <p className="mt-4 text-[8px] text-slate-400">Investigation Flow</p>
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={LEAD_MAGNETS["report-kit"].coverUrl}
+      alt=""
+      className="mx-auto -mt-2 mb-6 h-auto w-36 rounded border border-hairline"
+    />
   );
 }
 
@@ -98,13 +94,13 @@ export default function ReportTemplatePage() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 md:px-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <p className="eyebrow">
-              Free download for private investigators
+              The Surveillance Report Kit · Free for private investigators
             </p>
             <h1 className="display-xl mt-3">
-              The surveillance report template adjusters want to read
+              Stop writing surveillance reports that get sent back and cost you the next case
             </h1>
             <p className="mt-5 body-lg">
-              A ready-to-fill template plus the writing rules that make a report clear,
+              A ready-to-fill surveillance report template plus the writing rules that make a report clear,
               objective, and hard to pick apart, so clients keep sending you cases.
             </p>
             <a href="#get-the-kit" className="btn-primary mt-6 inline-flex w-full items-center justify-center lg:hidden">
