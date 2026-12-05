@@ -2,7 +2,16 @@
 
 import { useState } from "react";
 import { analytics } from "@/lib/analytics";
-import { DISCOUNT_OFFER, OTHER_ROLE, REPORT_KIT, ROLES, WAITLIST, type LeadList } from "@/lib/leads";
+import {
+  DISCOUNT_OFFER,
+  LEAD_MAGNETS,
+  OTHER_ROLE,
+  REPORT_KIT,
+  ROLES,
+  WAITLIST,
+  type LeadList,
+  type LeadMagnetId,
+} from "@/lib/leads";
 
 type Status = "idle" | "loading" | "done" | "error";
 
@@ -163,18 +172,23 @@ function CheckIcon() {
 }
 
 /**
- * Opt-in for the free report kit. On success it hands over the PDF right away
- * (the Brevo automation also emails it), then offers the waitlist in one click
- * using the details they already typed.
+ * Opt-in for a free PDF (see LEAD_MAGNETS in lib/leads.ts). On success it hands
+ * over the PDF right away (the Brevo automation also emails it). The report kit
+ * then offers the waitlist in one click; the video self-check offers the free trial.
  */
-export function ReportKitForm({
+export function LeadMagnetForm({
+  magnet: id,
   location,
   heading,
+  onSuccess,
 }: {
+  magnet: LeadMagnetId;
   location: string;
   // Shown above the form only; the success state has its own heading.
   heading?: string;
+  onSuccess?: () => void;
 }) {
+  const magnet = LEAD_MAGNETS[id];
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [signup, setSignup] = useState<Signup | null>(null);
@@ -185,7 +199,7 @@ export function ReportKitForm({
     const details = readForm(e.currentTarget);
     setStatus("loading");
     setError("");
-    const err = await subscribe("report-kit", details);
+    const err = await subscribe(id, details);
     if (err) {
       setStatus("error");
       setError(err);
@@ -193,7 +207,8 @@ export function ReportKitForm({
     }
     setSignup(details);
     setStatus("done");
-    analytics.leadSignup("report-kit", location);
+    analytics.leadSignup(id, location);
+    onSuccess?.();
   }
 
   async function joinWaitlist(e: React.FormEvent<HTMLFormElement>) {
@@ -217,19 +232,38 @@ export function ReportKitForm({
       <div className="space-y-5 text-center">
         <CheckIcon />
         <div>
-          <p className="display-xs">Your kit is ready</p>
+          <p className="display-xs">Your PDF is ready</p>
           <p className="mt-1 text-slate-600">
             Download it now. We also emailed a copy to {signup?.email}.
           </p>
         </div>
         <a
-          href={REPORT_KIT.downloadUrl}
+          href={magnet.downloadUrl}
           download
+          onClick={() => analytics.leadMagnetDownloaded(id, location)}
           className="btn-primary inline-flex w-full items-center justify-center gap-2"
         >
           Download the PDF
         </a>
 
+        {id === "video-checklist" && (
+          <div className="rounded-md border border-hairline bg-surface p-5 text-left">
+            <p className="font-medium text-ink">Fix the mistakes in minutes</p>
+            <p className="mt-1 text-sm text-slate-600">
+              Investigation Flow timestamps, stitches, removes audio and logs every step.
+              Try it free on a case you&apos;ve already closed.
+            </p>
+            <a
+              href="/download"
+              onClick={() => analytics.downloadNowClicked(`${location}_success`)}
+              className="btn-secondary mt-4 inline-flex w-full items-center justify-center"
+            >
+              Download the free trial
+            </a>
+          </div>
+        )}
+
+        {id === "report-kit" && (
         <div className="rounded-md border border-hairline bg-surface p-5 text-left">
           {waitlist === "done" ? (
             <p className="font-medium text-ink">
@@ -241,11 +275,11 @@ export function ReportKitForm({
                 Want reports that write themselves?
               </p>
               <p className="mt-1 text-sm text-slate-600">
-                We&apos;re building {WAITLIST.productName} for web, iPhone, and Android: log
-                surveillance in the field and turn it into a finished report.
+                We&apos;re building {WAITLIST.productName} for web, iPhone, and Android: run
+                the whole case, and turn your field log into a finished report.
               </p>
               <form onSubmit={joinWaitlist} className="mt-4 space-y-3">
-                <RoleField idPrefix={`kit-${location}-upsell`} />
+                <RoleField idPrefix={`${id}-${location}-upsell`} />
                 <button
                   type="submit"
                   disabled={waitlist === "loading"}
@@ -263,6 +297,7 @@ export function ReportKitForm({
             </>
           )}
         </div>
+        )}
       </div>
       </Live>
     );
@@ -274,23 +309,27 @@ export function ReportKitForm({
       {heading && (
         <p className="text-center display-xs">{heading}</p>
       )}
-      <Fields idPrefix={`kit-${location}`} />
+      <Fields idPrefix={`${id}-${location}`} />
       <button
         type="submit"
         disabled={status === "loading"}
         className="btn-primary inline-flex w-full items-center justify-center disabled:opacity-60"
       >
-        {status === "loading" ? "Sending…" : "Send me the free kit"}
+        {status === "loading" ? "Sending…" : magnet.button}
       </button>
       {status === "error" && <ErrorText message={error} />}
       <p className="text-center text-xs leading-relaxed text-body-mid">
-        By signing up, you agree to get the kit by email from Investigation Flow, plus
-        occasional report-writing tips and product news. Unsubscribe anytime.{" "}
+        By signing up, you agree to {magnet.consent}. Unsubscribe anytime.{" "}
         <a href="/privacy" className="underline hover:text-ink">Privacy Policy</a>
       </p>
     </form>
     </Live>
   );
+}
+
+/** The report kit's opt-in, used on /surveillance-report-template. */
+export function ReportKitForm(props: { location: string; heading?: string }) {
+  return <LeadMagnetForm magnet="report-kit" {...props} />;
 }
 
 /** Waitlist opt-in for the new reporting app. */

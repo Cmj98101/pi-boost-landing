@@ -110,11 +110,11 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/waitlist"
+                  href="/cases"
                   className="text-body-mid hover:text-ink transition-colors inline-flex items-center gap-2 group"
                 >
                   <span className="w-1 h-1 bg-hairline rounded-full group-hover:w-2 transition-all"></span>
-                  Mobile App Waitlist
+                  Investigation Flow Cases Waitlist
                 </a>
               </li>
             </ul>

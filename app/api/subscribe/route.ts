@@ -5,6 +5,7 @@ const BREVO_CONTACTS_URL = "https://api.brevo.com/v3/contacts";
 
 const LIST_ENV: Record<LeadList, string> = {
   "report-kit": "BREVO_REPORT_KIT_LIST_ID",
+  "video-checklist": "BREVO_VIDEO_CHECKLIST_LIST_ID",
   waitlist: "BREVO_WAITLIST_LIST_ID",
   discount: "BREVO_DISCOUNT_LIST_ID",
 };

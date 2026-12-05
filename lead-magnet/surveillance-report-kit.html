@@ -5,128 +5,182 @@
 <title>The Surveillance Report Kit | Investigation Flow</title>
 <!--
   Source for public/downloads/surveillance-report-kit.pdf.
-  Edit this file, then regenerate the PDF (see BREVO_SETUP.md, "Updating the kit").
+  Styled with the website's design tokens (app/globals.css, DESIGN-webflow.md),
+  the same way as lead-magnet/video-mistakes-checklist.html.
+  Keep the phrase swaps on page 3: the Brevo welcome email points there.
+  Edit this file, then regenerate the PDF:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+    --no-pdf-header-footer --virtual-time-budget=10000 \
+    --print-to-pdf="$PWD/public/downloads/surveillance-report-kit.pdf" \
+    "file://$PWD/lead-magnet/surveillance-report-kit.html"
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=block" rel="stylesheet">
 <style>
-  @page { size: Letter; margin: 0.6in 0.65in 0.7in; }
+  @page { size: Letter; margin: 0; }
   * { box-sizing: border-box; }
   :root {
-    --ink: #0f172a; --muted: #475569; --faint: #94a3b8; --line: #cbd5e1;
-    --brand: #4f46e5; --brand2: #7c3aed; --soft: #eef2ff; --bad: #b91c1c; --good: #15803d;
+    /* Same tokens as app/globals.css */
+    --ink: #080808; --body: #363636; --body-mid: #5a5a5a;
+    --mute: #898989; --mute-soft: #ababab; --hairline: #d8d8d8; --canvas: #ffffff; --surface: #f7f7f7;
+    --green: #00d722; --red: #ee1d36;
+    --shadow-layered: 0 30px 18px rgba(0,0,0,0.04), 0 13px 13px rgba(0,0,0,0.08), 0 3px 7px rgba(0,0,0,0.09);
   }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.45; margin: 0; }
-  .page { page-break-after: always; break-after: page; }
-  .page:last-child { page-break-after: auto; break-after: auto; }
-  h1, h2, h3 { line-height: 1.2; margin: 0; }
-  h2 { font-size: 20pt; margin-bottom: 4pt; }
-  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
-  .eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
-  .lede { color: var(--muted); margin: 6pt 0 12pt; }
+  body {
+    margin: 0; background: var(--canvas); color: var(--body);
+    font-family: Inter, system-ui, -apple-system, sans-serif; font-feature-settings: "ss01";
+    font-size: 10pt; line-height: 1.5;
+  }
   p { margin: 0 0 8pt; }
+  h1, h2, h3 { margin: 0; color: var(--ink); }
+
+  /* Page frame: 8.5 x 11 in, header and footer on every inner page */
+  .page {
+    width: 8.5in; height: 11in; padding: 0.55in 0.65in 0.5in;
+    display: flex; flex-direction: column; overflow: hidden;
+    break-after: page;
+  }
+  .page:last-child { break-after: auto; }
+  .head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10pt; border-bottom: 1px solid var(--hairline); margin-bottom: 18pt;
+  }
+  .head img { height: 15pt; }
+  .head span, .foot { font-size: 8pt; color: var(--mute); letter-spacing: 0.04em; }
+  .foot { margin-top: auto; padding-top: 10pt; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; }
+
+  .eyebrow { font-size: 8.5pt; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--body-mid); }
+  .h2 { font-size: 22pt; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; margin-top: 8pt; }
+  .lede { font-size: 11.5pt; line-height: 1.55; color: var(--body); margin: 8pt 0 14pt; }
 
   /* Cover */
-  .cover { height: 9.6in; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(150deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%); color: white; border-radius: 14pt; padding: 0.7in 0.6in; }
-  .cover .eyebrow { color: #a5b4fc; }
-  .cover h1 { font-size: 40pt; margin-top: 14pt; letter-spacing: -0.01em; }
-  .cover .sub { font-size: 14pt; color: #c7d2fe; margin-top: 14pt; max-width: 5.2in; }
-  .cover ol { margin: 0; padding: 0; list-style: none; counter-reset: c; }
-  .cover li { counter-increment: c; padding: 9pt 0; border-top: 1px solid rgba(255,255,255,.15); font-size: 11.5pt; display: flex; gap: 12pt; }
-  .cover li::before { content: counter(c, decimal-leading-zero); color: #a5b4fc; font-weight: 700; }
-  .cover .brand { font-size: 10pt; color: #a5b4fc; }
+  .cover { padding-top: 0.6in; }
+  .cover .logo { height: 17pt; width: auto; align-self: flex-start; }
+  .cover .eyebrow { margin-top: 0.55in; }
+  .cover h1 { font-size: 34pt; line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; margin-top: 12pt; }
+  .cover .sub { font-size: 13pt; line-height: 1.5; color: var(--body-mid); margin-top: 14pt; max-width: 5.8in; }
 
-  /* Rules */
-  .rules { counter-reset: r; margin: 0; padding: 0; list-style: none; }
-  .rules li { counter-increment: r; position: relative; padding: 0 0 6pt 30pt; break-inside: avoid; }
-  .rules li::before { content: counter(r); position: absolute; left: 0; top: 0; width: 20pt; height: 20pt; border-radius: 50%; background: var(--brand); color: white; font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
-  .rules b { display: block; }
-  .rules span { color: var(--muted); }
+  /* Cover preview: a real excerpt of the template, on a featured card */
+  .preview { margin: 28pt 0.15in 0; background: var(--surface); border-radius: 8px; padding: 22pt 26pt 0; overflow: hidden; height: 3.5in; }
+  .sheet { background: #fff; border: 1px solid var(--hairline); border-bottom: 0; border-radius: 6px 6px 0 0; box-shadow: var(--shadow-layered); padding: 16pt 18pt; height: 100%; }
+  .sheet .bar { margin-top: 0; }
+  .sheet .log td { height: auto; }
+  .inside { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22pt; margin-top: 18pt; }
+  .inside div { padding: 8pt 0; border-top: 1px solid var(--hairline); font-size: 10pt; color: var(--ink); display: flex; gap: 10pt; }
+  .inside b { font-weight: 500; color: var(--mute); }
 
-  /* Swaps */
+  /* Part 1: rules, two columns of numbered items */
+  .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20pt; }
+  .rules li { counter-increment: r; display: grid; grid-template-columns: 22pt 1fr; padding: 9pt 0; border-top: 1px solid var(--hairline); break-inside: avoid; }
+  .rules li::before { content: counter(r, decimal-leading-zero); font-size: 10pt; font-weight: 600; color: var(--mute-soft); letter-spacing: -0.01em; }
+  .rules b { display: block; font-weight: 600; color: var(--ink); font-size: 10.5pt; line-height: 1.3; }
+  .rules span { display: block; margin-top: 3pt; color: var(--body-mid); font-size: 9pt; line-height: 1.5; }
+
+  /* Part 2: swaps */
   table { width: 100%; border-collapse: collapse; }
-  .swaps td, .swaps th { padding: 5pt 8pt; vertical-align: top; border-bottom: 1px solid var(--line); text-align: left; }
-  .swaps th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .08em; }
-  .swaps th:first-child { color: var(--bad); width: 38%; }
-  .swaps th:last-child { color: var(--good); }
-  .swaps td:first-child { color: var(--muted); }
+  .swaps th { font-size: 8pt; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; padding: 0 10pt 6pt 0; color: var(--body-mid); }
+  .swaps th i { display: inline-block; width: 7pt; height: 7pt; border-radius: 50%; margin-right: 6pt; vertical-align: 0; }
+  .swaps td { padding: 4pt 10pt 4pt 0; vertical-align: top; border-top: 1px solid var(--hairline); font-size: 9pt; line-height: 1.4; }
+  .swaps td:first-child { width: 36%; color: var(--mute); text-decoration: line-through; text-decoration-color: var(--mute-soft); }
+  .swaps td:last-child { color: var(--ink); padding-right: 0; }
   .swaps tr { break-inside: avoid; }
-  .tip { background: var(--soft); border-left: 3pt solid var(--brand); padding: 9pt 12pt; border-radius: 4pt; margin-top: 14pt; }
+  .tip { background: var(--ink); color: #fff; border-radius: 8px; padding: 14pt 20pt; margin-top: 12pt; font-size: 11pt; line-height: 1.5; }
+  .tip b { font-weight: 600; display: block; font-size: 8.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute-soft); margin-bottom: 4pt; }
 
-  /* Template */
-  .form { border: 1px solid var(--ink); }
-  .form td, .form th { border: 1px solid var(--line); padding: 5pt 6pt; height: 22pt; vertical-align: top; font-size: 9pt; }
-  .form th { background: #f1f5f9; text-align: left; font-weight: 600; width: 24%; color: var(--muted); }
-  .section-bar { background: var(--ink); color: white; font-weight: 700; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; padding: 5pt 7pt; margin-top: 12pt; }
-  .log th { background: #f1f5f9; font-size: 8.5pt; color: var(--muted); text-align: left; padding: 5pt 6pt; border: 1px solid var(--line); }
-  .log td { border: 1px solid var(--line); height: 24pt; padding: 4pt 6pt; font-size: 9pt; }
-  .log .ex td { color: var(--brand); font-style: italic; height: auto; }
-  .lines div { border-bottom: 1px solid var(--line); height: 22pt; }
-  .hint { font-size: 8.5pt; color: var(--faint); font-style: italic; margin: 4pt 0 0; }
-  .sig { display: flex; gap: 24pt; margin-top: 26pt; }
-  .sig div { flex: 1; border-top: 1px solid var(--ink); padding-top: 3pt; font-size: 8.5pt; color: var(--muted); }
+  /* Part 3: template */
+  .bar { font-size: 8.5pt; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); padding: 0 0 6pt; margin-top: 14pt; border-bottom: 1.5px solid var(--ink); }
+  .form td, .form th { border: 1px solid var(--hairline); padding: 4pt 6pt; height: 21pt; vertical-align: top; font-size: 8.5pt; }
+  .form th { background: var(--surface); text-align: left; font-weight: 500; width: 24%; color: var(--body-mid); }
+  .form tr:first-child > * { border-top: 0; }
+  .log th { background: var(--surface); font-size: 8pt; font-weight: 500; color: var(--body-mid); text-align: left; padding: 5pt 6pt; border: 1px solid var(--hairline); border-top: 0; }
+  .log td { border: 1px solid var(--hairline); height: 23pt; padding: 4pt 6pt; font-size: 8.5pt; }
+  .log .ex td { color: var(--body-mid); font-style: italic; height: auto; background: #fcfcfc; }
+  .lines div { border-bottom: 1px solid var(--hairline); height: 21pt; }
+  .hint { font-size: 8.5pt; color: var(--mute); margin: 5pt 0 0; }
+  .sig { display: flex; gap: 24pt; margin-top: 34pt; }
+  .sig div { flex: 1; border-top: 1px solid var(--ink); padding-top: 4pt; font-size: 8.5pt; color: var(--body-mid); }
+  .cert { margin-top: 8pt; font-size: 9.5pt; color: var(--body); }
 
-  /* Checklist */
-  .check { list-style: none; margin: 0; padding: 0; columns: 1; }
-  .check li { display: flex; gap: 10pt; padding: 7pt 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
-  .check li::before { content: ""; flex: none; width: 11pt; height: 11pt; border: 1.5px solid var(--ink); border-radius: 2pt; margin-top: 2pt; }
-  .check small { display: block; color: var(--muted); font-size: 9pt; }
+  /* Part 4: checklist */
+  .check { list-style: none; margin: 0; padding: 0; }
+  .check li { display: flex; gap: 10pt; padding: 5.5pt 0; border-top: 1px solid var(--hairline); color: var(--ink); font-size: 9.5pt; line-height: 1.4; break-inside: avoid; }
+  .check li::before { content: ""; flex: none; width: 10pt; height: 10pt; border: 1.25px solid var(--ink); border-radius: 2px; margin-top: 1.5pt; }
+  .check small { display: block; color: var(--body-mid); font-size: 8.5pt; margin-top: 1pt; }
 
-  .cta { margin-top: 22pt; border-radius: 12pt; padding: 22pt 24pt; background: linear-gradient(135deg, var(--brand), var(--brand2)); color: white; }
-  .cta h3 { font-size: 15pt; margin: 0 0 6pt; }
-  .cta p { color: #e0e7ff; }
-  .cta .url { display: inline-block; margin-top: 6pt; background: white; color: var(--brand); font-weight: 700; padding: 6pt 12pt; border-radius: 999px; text-decoration: none; }
-  .fine { font-size: 8pt; color: var(--faint); margin-top: 16pt; }
+  /* CTA */
+  .cta { margin-top: 14pt; background: var(--ink); color: #fff; border-radius: 8px; padding: 22pt 26pt; display: grid; grid-template-columns: 1fr auto; gap: 18pt; align-items: end; }
+  .cta .eyebrow { color: var(--mute-soft); }
+  .cta h3 { color: #fff; font-size: 16pt; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; margin-top: 6pt; }
+  .cta p { color: #d8d8d8; font-size: 9.5pt; line-height: 1.55; margin: 8pt 0 0; }
+  .btn { display: inline-block; background: #fff; color: var(--ink); border-radius: 4px; padding: 9pt 14pt; font-weight: 500; font-size: 10pt; text-decoration: none; white-space: nowrap; }
+  .legal { margin-top: 10pt; font-size: 8pt; line-height: 1.5; color: var(--body-mid); }
+  .legal b { color: var(--ink); font-weight: 600; }
 </style>
 </head>
 <body>
 
-<!-- COVER -->
-<section class="page">
-  <div class="cover">
-    <div>
-      <div class="eyebrow">Free kit for private investigators</div>
-      <h1>The Surveillance<br>Report Kit</h1>
-      <p class="sub">A fill-in report template and the writing rules that keep adjusters and attorneys sending you cases.</p>
+<!-- 1. COVER -->
+<section class="page cover">
+  <img class="logo" src="../public/logo-full.png" alt="Investigation Flow">
+  <div class="eyebrow">The Surveillance Report Kit · Free for private investigators</div>
+  <h1>Stop Writing Surveillance Reports That Get Sent Back and Cost You the Next Case</h1>
+  <p class="sub">A fill-in report template and the writing rules that make your reports clear, objective and hard to pick apart, so adjusters and attorneys keep sending you cases.</p>
+  <div class="preview">
+    <div class="sheet">
+      <div class="bar">Daily surveillance log · Day 1 of 3</div>
+      <table class="log">
+        <tr><th style="width:14%">Time</th><th>Activity observed</th><th style="width:17%">Video</th></tr>
+        <tr class="ex"><td>06:00</td><td>Arrived at subject residence. Vehicle 1 in driveway. No activity observed.</td><td>No</td></tr>
+        <tr class="ex"><td>08:42</td><td>Subject exited residence carrying a black backpack, entered Vehicle 1, departed 08:43.</td><td>Yes, Clip 1</td></tr>
+        <tr class="ex"><td>09:12</td><td>Subject lifted a cardboard box, about 2 ft by 2 ft, from the trunk with both hands.</td><td>Yes, Clip 2</td></tr>
+        <tr class="ex"><td>11:05</td><td>Subject entered Home Depot at 11:05 and exited at 11:47 pushing a cart holding four bags of mulch.</td><td>Yes, Clip 3</td></tr>
+        <tr class="ex"><td>12:30</td><td>Status check. Vehicle 1 parked at residence. No activity observed.</td><td>No</td></tr>
+      </table>
     </div>
-    <ol>
-      <li>12 rules for a defensible surveillance report</li>
-      <li>Subjective-to-objective phrase swaps</li>
-      <li>Fill-in surveillance report template</li>
-      <li>The before-you-send checklist</li>
-    </ol>
-    <div class="brand">Investigation Flow · investigationflow.com</div>
   </div>
+  <div class="inside">
+    <div><b>01</b>12 rules for a defensible surveillance report</div>
+    <div><b>02</b>Subjective-to-objective phrase swaps</div>
+    <div><b>03</b>Fill-in surveillance report template</div>
+    <div><b>04</b>The before-you-send checklist</div>
+  </div>
+  <div class="foot"><span>investigationflow.com</span><span>General guidance, not legal advice. See the last page.</span></div>
 </section>
 
-<!-- RULES -->
+<!-- 2. RULES -->
 <section class="page">
+  <div class="head"><img src="../public/logo-full.png" alt=""><span>THE SURVEILLANCE REPORT KIT</span></div>
   <div class="eyebrow">Part 1</div>
-  <h2>12 rules for a defensible surveillance report</h2>
+  <h2 class="h2">12 rules for a defensible surveillance report</h2>
   <p class="lede">An adjuster reads your summary in under a minute. An attorney reads every line looking for a reason to doubt it. Write for both.</p>
   <ol class="rules">
-    <li><b>Put the summary first.</b><span>Open with the answer: what activity was observed, how much video was obtained, and on which days. The adjuster decides whether to keep reading from this paragraph.</span></li>
-    <li><b>Write what you saw, not what you concluded.</b><span>Describe actions, distances, durations, and objects. Leave the conclusions to the adjuster, the doctor, and the court.</span></li>
-    <li><b>Never give a medical opinion.</b><span>"No sign of injury" is a diagnosis. Instead describe the movement: bending at the waist, lifting with one or both hands, gait, pace, use of a brace or cane.</span></li>
-    <li><b>Put a time on every entry.</b><span>Choose 12-hour or 24-hour time and stick with it for the whole report. Note the time zone if the case crosses one.</span></li>
-    <li><b>Account for every hour, including the quiet ones.</b><span>Log status checks and stretches with no activity, and why (no vantage point, subject inside, vehicle unmoved). Unexplained gaps look like missing work, or missing video.</span></li>
-    <li><b>Tie every clip to a log entry.</b><span>Mark each entry where video was obtained, with start and stop times that match the clip's on-screen timestamp and your media index.</span></li>
-    <li><b>Explain how you identified the subject.</b><span>Photo comparison, vehicle registration, a pretext contact. If you couldn't confirm identity, say so.</span></li>
-    <li><b>Describe once, then label consistently.</b><span>Give a full description of each person and vehicle the first time ("a white 2019 Ford F-150, TX plate ABC-1234"), then use one label for the rest of the report ("Vehicle 1").</span></li>
-    <li><b>Record the conditions.</b><span>Weather, lighting, distance, and obstructions explain why a clip is grainy, short, or shot through a windshield before anyone asks.</span></li>
-    <li><b>Report losses and possible burns honestly.</b><span>If you lost the subject or think you were noticed, write down when, where, and why. Hiding it costs far more credibility than it saves.</span></li>
-    <li><b>Use one voice.</b><span>Past tense, plain words, and one point of view ("the investigator" or "I") throughout. Follow the client's style guide if they have one.</span></li>
-    <li><b>Make the numbers match.</b><span>Hours, mileage, and video minutes in the report should match your invoice to the minute. Adjusters check.</span></li>
+    <li><div><b>Put the summary first.</b><span>Open with the answer: what activity was observed, how much video was obtained, and on which days. The adjuster decides whether to keep reading from this paragraph.</span></div></li>
+    <li><div><b>Write what you saw, not what you concluded.</b><span>Describe actions, distances, durations, and objects. Leave the conclusions to the adjuster, the doctor, and the court.</span></div></li>
+    <li><div><b>Never give a medical opinion.</b><span>"No sign of injury" is a diagnosis. Instead describe the movement: bending at the waist, lifting with one or both hands, gait, pace, use of a brace or cane.</span></div></li>
+    <li><div><b>Put a time on every entry.</b><span>Choose 12-hour or 24-hour time and stick with it for the whole report. Note the time zone if the case crosses one.</span></div></li>
+    <li><div><b>Account for every hour, including the quiet ones.</b><span>Log status checks and stretches with no activity, and why (no vantage point, subject inside, vehicle unmoved). Unexplained gaps look like missing work, or missing video.</span></div></li>
+    <li><div><b>Tie every clip to a log entry.</b><span>Mark each entry where video was obtained, with start and stop times that match the clip's on-screen timestamp and your media index.</span></div></li>
+    <li><div><b>Explain how you identified the subject.</b><span>Photo comparison, vehicle registration, a pretext contact. If you couldn't confirm identity, say so.</span></div></li>
+    <li><div><b>Describe once, then label consistently.</b><span>Give a full description of each person and vehicle the first time ("a white 2019 Ford F-150, TX plate ABC-1234"), then use one label for the rest of the report ("Vehicle 1").</span></div></li>
+    <li><div><b>Record the conditions.</b><span>Weather, lighting, distance, and obstructions explain why a clip is grainy, short, or shot through a windshield before anyone asks.</span></div></li>
+    <li><div><b>Report losses and possible burns honestly.</b><span>If you lost the subject or think you were noticed, write down when, where, and why. Hiding it costs far more credibility than it saves.</span></div></li>
+    <li><div><b>Use one voice.</b><span>Past tense, plain words, and one point of view ("the investigator" or "I") throughout. Follow the client's style guide if they have one.</span></div></li>
+    <li><div><b>Make the numbers match.</b><span>Hours, mileage, and video minutes in the report should match your invoice to the minute. Adjusters check.</span></div></li>
   </ol>
-  <p class="fine">General guidance, not legal advice. Follow your state's licensing and recording laws and each client's reporting guidelines.</p>
+  <div class="foot"><span>investigationflow.com</span><span>2</span></div>
 </section>
 
-<!-- SWAPS -->
+<!-- 3. SWAPS (the welcome email points to page 3) -->
 <section class="page">
+  <div class="head"><img src="../public/logo-full.png" alt=""><span>THE SURVEILLANCE REPORT KIT</span></div>
   <div class="eyebrow">Part 2</div>
-  <h2>Subjective-to-objective phrase swaps</h2>
+  <h2 class="h2">Subjective-to-objective phrase swaps</h2>
   <p class="lede">If you couldn't point to it on the video, it doesn't belong in the report. Rewrite opinions as observations a stranger could verify.</p>
   <table class="swaps">
-    <tr><th>Instead of</th><th>Write</th></tr>
+    <tr><th><i style="background:var(--red)"></i>Instead of</th><th><i style="background:var(--green)"></i>Write</th></tr>
     <tr><td>The subject showed no sign of pain.</td><td>The subject walked from the vehicle to the store entrance, about 150 feet, at a steady pace without an assistive device and did not stop.</td></tr>
     <tr><td>Nothing happened all morning.</td><td>No activity observed from 07:30 to 11:45. Vehicle 1 remained in the driveway and the front blinds remained closed.</td></tr>
     <tr><td>The subject lifted a heavy box.</td><td>The subject lifted a cardboard box, about 2 ft by 2 ft, from the trunk with both hands and carried it to the front door.</td></tr>
@@ -140,16 +194,18 @@
     <tr><td>The subject was limping a little.</td><td>The subject walked with a shortened stride on the right leg for about 30 feet from the vehicle to the door.</td></tr>
     <tr><td>Got good video of him.</td><td>Video obtained 09:12 to 09:19 (Clip 3), 7 min, subject unobstructed at about 80 ft.</td></tr>
   </table>
-  <div class="tip"><b>Quick test:</b> read the sentence aloud and ask, "Could opposing counsel ask me how I know that?" If the honest answer is "I assumed," rewrite it.</div>
+  <div class="tip"><b>Quick test</b>Read the sentence aloud and ask, "Could opposing counsel ask me how I know that?" If the honest answer is "I assumed," rewrite it.</div>
+  <div class="foot"><span>investigationflow.com</span><span>3</span></div>
 </section>
 
-<!-- TEMPLATE: CASE + SUBJECT -->
+<!-- 4. TEMPLATE: CASE + SUBJECT -->
 <section class="page">
+  <div class="head"><img src="../public/logo-full.png" alt=""><span>THE SURVEILLANCE REPORT KIT</span></div>
   <div class="eyebrow">Part 3</div>
-  <h2>Surveillance report template</h2>
-  <p class="lede">Fill it in, or copy the structure into your own letterhead. Rename sections to match each client's format.</p>
+  <h2 class="h2">Surveillance report template</h2>
+  <p class="lede" style="margin-bottom:4pt">Fill it in, or copy the structure into your own letterhead. Rename sections to match each client's format.</p>
 
-  <div class="section-bar">Case information</div>
+  <div class="bar">Case information</div>
   <table class="form">
     <tr><th>Client / carrier</th><td></td><th>Claim / file #</th><td></td></tr>
     <tr><th>Adjuster / attorney</th><td></td><th>Your case #</th><td></td></tr>
@@ -161,36 +217,38 @@
     <tr><th>Dates of surveillance</th><td></td><th>Report date</th><td></td></tr>
   </table>
 
-  <div class="section-bar">Summary</div>
+  <div class="bar">Summary</div>
   <p class="hint">Write this last, read it first. Activity observed, video obtained (total minutes), days worked, anything the adjuster should act on.</p>
-  <div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+  <div class="lines"><div></div><div></div><div></div><div></div></div>
 
-  <div class="section-bar">Subject description &amp; identification</div>
+  <div class="bar">Subject description &amp; identification</div>
   <table class="form">
     <tr><th>Sex / approx. age</th><td></td><th>Height / build</th><td></td></tr>
     <tr><th>Hair / facial hair</th><td></td><th>Distinguishing marks</th><td></td></tr>
     <tr><th>How identified</th><td colspan="3"></td></tr>
   </table>
 
-  <div class="section-bar">Vehicles</div>
+  <div class="bar">Vehicles</div>
   <table class="log">
     <tr><th style="width:14%">Label</th><th>Year / make / model / color</th><th style="width:22%">Plate / state</th><th style="width:24%">Registered to</th></tr>
     <tr><td>Vehicle 1</td><td></td><td></td><td></td></tr>
     <tr><td>Vehicle 2</td><td></td><td></td><td></td></tr>
   </table>
+  <div class="foot"><span>investigationflow.com</span><span>4</span></div>
 </section>
 
-<!-- TEMPLATE: DAILY LOG -->
+<!-- 5. TEMPLATE: DAILY LOG -->
 <section class="page">
-  <div class="section-bar" style="margin-top:0">Daily surveillance log · Day ___ of ___</div>
+  <div class="head"><img src="../public/logo-full.png" alt=""><span>THE SURVEILLANCE REPORT KIT</span></div>
+  <div class="bar" style="margin-top:0">Daily surveillance log · Day ___ of ___</div>
   <table class="form">
     <tr><th>Date</th><td></td><th>Location</th><td></td></tr>
     <tr><th>Weather / lighting</th><td></td><th>Vantage point</th><td></td></tr>
     <tr><th>Arrived / departed</th><td></td><th>Hours / mileage</th><td></td></tr>
   </table>
 
-  <table class="log" style="margin-top:8pt">
-    <tr><th style="width:13%">Time</th><th>Activity observed</th><th style="width:15%">Video</th></tr>
+  <table class="log" style="margin-top:10pt">
+    <tr><th style="width:13%;border-top:1px solid var(--hairline)">Time</th><th style="border-top:1px solid var(--hairline)">Activity observed</th><th style="width:15%;border-top:1px solid var(--hairline)">Video</th></tr>
     <tr class="ex"><td>06:00</td><td>Arrived at subject residence. Vehicle 1 in driveway. No activity observed.</td><td>No</td></tr>
     <tr class="ex"><td>08:42</td><td>Subject exited residence carrying a black backpack, entered Vehicle 1, departed 08:43.</td><td>Yes, Clip 1</td></tr>
     <tr><td></td><td></td><td></td></tr>
@@ -208,13 +266,19 @@
     <tr><td></td><td></td><td></td></tr>
     <tr><td></td><td></td><td></td></tr>
     <tr><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
   </table>
   <p class="hint">Copy this page for each day. Log status checks during quiet stretches so there are no unexplained gaps.</p>
+  <div class="foot"><span>investigationflow.com</span><span>5</span></div>
 </section>
 
-<!-- TEMPLATE: MEDIA + CERT -->
+<!-- 6. TEMPLATE: MEDIA + CERT -->
 <section class="page">
-  <div class="section-bar" style="margin-top:0">Video &amp; photo index</div>
+  <div class="head"><img src="../public/logo-full.png" alt=""><span>THE SURVEILLANCE REPORT KIT</span></div>
+  <div class="bar" style="margin-top:0">Video &amp; photo index</div>
   <table class="log">
     <tr><th style="width:9%">Clip</th><th style="width:13%">Date</th><th style="width:11%">Start</th><th style="width:11%">End</th><th style="width:11%">Length</th><th>Description</th></tr>
     <tr class="ex"><td>1</td><td>03/14</td><td>08:42</td><td>08:43</td><td>0:48</td><td>Subject exits residence, enters Vehicle 1</td></tr>
@@ -225,25 +289,32 @@
     <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
     <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
     <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td colspan="4" style="text-align:right;font-weight:600">Total video</td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td colspan="4" style="text-align:right;font-weight:500;color:var(--ink)">Total video</td><td></td><td></td></tr>
   </table>
 
-  <div class="section-bar">Totals</div>
+  <div class="bar">Totals</div>
   <table class="form">
     <tr><th>Total surveillance hours</th><td></td><th>Total mileage</th><td></td></tr>
     <tr><th>Total video obtained</th><td></td><th>Stills attached</th><td></td></tr>
   </table>
 
-  <div class="section-bar">Investigator certification</div>
-  <p style="margin-top:8pt">I certify that the information in this report is true and accurate to the best of my knowledge and is based on my personal observations during the dates and times listed. The video and photographs referenced were obtained by me and have not been altered except for the addition of date and time stamps, audio removal, and redaction, as noted.</p>
+  <div class="bar">Investigator certification</div>
+  <p class="cert">I certify that the information in this report is true and accurate to the best of my knowledge and is based on my personal observations during the dates and times listed. The video and photographs referenced were obtained by me and have not been altered except for the addition of date and time stamps, audio removal, and redaction, as noted.</p>
   <div class="sig"><div>Investigator signature</div><div>Printed name / license #</div><div>Date</div></div>
+  <div class="foot"><span>investigationflow.com</span><span>6</span></div>
 </section>
 
-<!-- CHECKLIST + CTA -->
+<!-- 7. CHECKLIST + CTA + LEGAL -->
 <section class="page">
+  <div class="head"><img src="../public/logo-full.png" alt=""><span>THE SURVEILLANCE REPORT KIT</span></div>
   <div class="eyebrow">Part 4</div>
-  <h2>The before-you-send checklist</h2>
-  <p class="lede">Two minutes here saves a bounced report and a phone call from the adjuster.</p>
+  <h2 class="h2">The before-you-send checklist</h2>
+  <p class="lede" style="margin-bottom:10pt">Two minutes here saves a bounced report and a phone call from the adjuster.</p>
   <ul class="check">
     <li><div>Claim number, subject name, and dates are correct on every page<small>A wrong claim number is the fastest way to get a report returned.</small></div></li>
     <li><div>The summary says whether activity was observed and how much video was obtained</div></li>
@@ -261,10 +332,15 @@
   </ul>
 
   <div class="cta">
-    <h3>Writing these at 11pm after a 10-hour stakeout?</h3>
-    <p>We're building a reporting app for web, iPhone, and Android: log what you see in the field, and it becomes a clean, objective report draft. Join the waitlist for early access and progress updates.</p>
-    <a class="url" href="https://www.investigationflow.com/waitlist">investigationflow.com/waitlist</a>
+    <div>
+      <div class="eyebrow">Coming soon</div>
+      <h3>Writing these at 11pm after a 10-hour stakeout?</h3>
+      <p>We're building a reporting app for web, iPhone, and Android: log what you see in the field, and it becomes a clean, objective report draft. Join the waitlist for early access and progress updates.</p>
+    </div>
+    <a class="btn" href="https://www.investigationflow.com/waitlist?utm_source=report-kit-pdf&amp;utm_medium=lead-magnet">Join the waitlist</a>
   </div>
+  <div class="legal"><b>A note on the law.</b> This kit is general guidance, not legal advice. Follow your state's licensing and recording laws and each client's reporting guidelines.</div>
+  <div class="foot"><span>© Investigation Flow · investigationflow.com</span><span>7</span></div>
 </section>
 
 </body>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { LeadMagnetPopup } from "@/components/LeadMagnetOffer";
 import DownloadButton from "@/components/DownloadButton";
 import YouTubeFacade from "@/components/YouTubeFacade";
 import {
@@ -176,6 +177,8 @@ export default async function TutorialPage({
       </article>
 
       <Footer />
+      {/* Report kit popup, a few seconds after landing on any /learn page. */}
+      {process.env.BREVO_REPORT_KIT_LIST_ID && <LeadMagnetPopup magnet="report-kit" />}
     </main>
   );
 }
