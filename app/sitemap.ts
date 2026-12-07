@@ -50,11 +50,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    // Live only once its Brevo list is set (the page 404s until then).
+    ...(process.env.BREVO_VIDEO_CHECKLIST_LIST_ID
+      ? [
+          {
+            url: `${baseUrl}/video-mistakes-checklist`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
     {
-      url: `${baseUrl}/waitlist`,
+      url: `${baseUrl}/cases`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.7,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/video`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/privacy`,

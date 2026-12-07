@@ -106,6 +106,16 @@ export const analytics = {
     });
   },
 
+  // Clicked "Download the PDF" on a lead magnet's success screen.
+  leadMagnetDownloaded: (magnet: string, location: string) => {
+    trackEvent("lead_magnet_downloaded", {
+      event_category: "engagement",
+      event_label: magnet,
+      lead_magnet: magnet,
+      location,
+    });
+  },
+
   // Page view tracking (automatically handled by GA, but you can customize)
   pageView: (url: string) => {
     trackEvent("page_view", {

@@ -13,6 +13,12 @@ const nextConfig = {
         destination: '/pricing',
         permanent: true,
       },
+      // The reporting-app waitlist became Investigation Flow Cases.
+      {
+        source: '/waitlist',
+        destination: '/cases',
+        permanent: true,
+      },
     ]
   },
 }

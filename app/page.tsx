@@ -7,6 +7,7 @@ import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
 import DiscountOffer from "@/components/DiscountOffer";
+import { LeadMagnetSection } from "@/components/LeadMagnetOffer";
 import Footer from "@/components/Footer";
 import HashRedirect from "@/components/HashRedirect";
 import { FAQS } from "@/lib/faq";
@@ -40,6 +41,11 @@ export default function Home() {
       <Showcase />
       <HowItWorks />
       <Testimonials />
+      {/* Free PDF opt-in, on the page rather than a popup. Shows once its Brevo
+          list is set (BREVO_VIDEO_CHECKLIST_LIST_ID in Vercel), like the popup below. */}
+      {process.env.BREVO_VIDEO_CHECKLIST_LIST_ID && (
+        <LeadMagnetSection magnet="video-checklist" location="home_section" />
+      )}
       <FAQ />
       <CTA />
       <Footer />

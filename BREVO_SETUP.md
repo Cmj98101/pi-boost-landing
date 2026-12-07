@@ -1,11 +1,12 @@
 # Lead magnet + waitlist: Brevo setup
 
-The site has three opt-ins that add contacts to Brevo:
+The site has four opt-ins that add contacts to Brevo:
 
 | Page | Brevo list | What the visitor gets |
 |---|---|---|
-| `/surveillance-report-template` | **Report Kit** | The PDF right away on the page, plus a copy by email. A one-click "add me to the waitlist" button after signup. |
-| `/waitlist` | **App Waitlist** | A welcome email, then progress updates. |
+| `/surveillance-report-template`, plus a popup 4 seconds after landing on any `/learn` page | **Report Kit** | The PDF right away on the page, plus a copy by email. A one-click "add me to the waitlist" button after signup. |
+| `/video-mistakes-checklist` (the page to share in posts and ads), plus a homepage section ("You got the shot. So why does the file keep coming back?"), not a popup | **Video Checklist** | The *7 Costly Video Mistakes* PDF right away, plus a copy by email, then a link to the free trial. |
+| `/cases` (old `/waitlist` redirects here) | **App Waitlist** (Investigation Flow Cases) | A welcome email, then progress updates. |
 | Homepage popup (4 seconds after landing, homepage only) | **Discount** | A 20% off code for any plan (first month, first year, or Lifetime), **by email only** (never shown on the site). |
 
 The forms post to `app/api/subscribe/route.ts`, which calls Brevo's
@@ -19,8 +20,9 @@ The forms post to `app/api/subscribe/route.ts`, which calls Brevo's
    Domains → add `investigationflow.com` and add the DKIM, DMARC, and Brevo code DNS records it
    gives you. Without this, emails land in spam. Use a sender like `yourname@investigationflow.com`.
    Mail from a person's name gets more replies than mail from `noreply`.
-2. **Create two lists.** Contacts → Lists → Create a list:
+2. **Create the lists.** Contacts → Lists → Create a list:
    - `Report Kit`
+   - `Video Checklist`
    - `App Waitlist`
    - `Discount`
 
@@ -40,12 +42,30 @@ Production + Preview), then redeploy:
 ```
 BREVO_API_KEY=xkeysib-...
 BREVO_REPORT_KIT_LIST_ID=3
+BREVO_VIDEO_CHECKLIST_LIST_ID=6
 BREVO_WAITLIST_LIST_ID=4
 BREVO_DISCOUNT_LIST_ID=5
 ```
 
 If any are missing, the form shows "Signups are temporarily unavailable" and the server
-log says which variable to set.
+log says which variable to set. The video checklist page and section, the `/learn` kit popup and the
+discount popup stay hidden until their list variable is set, so visitors never see a form
+that can't work.
+
+The popups share one component (`components/TimedPopup.tsx`): one popup per page, 4 seconds
+after landing, closed only by the X or Escape, snoozed for a day after closing and never shown
+again after a signup. The PDFs' copy, covers and files are set in `LEAD_MAGNETS` in
+`lib/leads.ts`. Use `<LeadMagnetPopup magnet="..." />` or `<LeadMagnetSection magnet="..." />`
+from `components/LeadMagnetOffer.tsx` to offer either PDF anywhere else.
+
+The cover pictures in `public/lead-magnets/` are the PDFs' first pages. After changing a PDF:
+
+```bash
+pdftoppm -png -f 1 -l 1 -singlefile -scale-to-x 640 -scale-to-y -1 \
+  public/downloads/video-mistakes-checklist.pdf public/lead-magnets/video-mistakes-checklist-cover
+pdftoppm -png -f 1 -l 1 -singlefile -scale-to-x 640 -scale-to-y -1 \
+  public/downloads/surveillance-report-kit.pdf public/lead-magnets/surveillance-report-kit-cover
+```
 
 ## 3. Automations (the emails)
 
@@ -88,7 +108,7 @@ product research and your marketing copy.)
 > building the reporting side: an app for web, iPhone, and Android where you log what you
 > see in the field and it becomes a clean, objective report draft.
 >
-> Want early access? [Join the waitlist](https://www.investigationflow.com/waitlist). One click, no cost.
+> Want early access? [Join the waitlist](https://www.investigationflow.com/cases). One click, no cost.
 
 Add a step before Email 3: **condition "Contact is in list App Waitlist" → if yes, exit**, so
 people who already joined aren't asked again.
@@ -146,15 +166,111 @@ popup matches. The popup's prices come from the pricing config, so they update o
 >
 > [Your name]
 
-**Email 2, 3 days later, only if they haven't bought:** a short reminder with the code and one
-line on what the app saves them (timestamps verified, clips stitched, stills pulled in minutes).
+**Wait 3 days → Email 2. Subject: Your 20% off is still waiting**
+
+> Hi {{ contact.FIRSTNAME | default : "there" }},
+>
+> Quick reminder: your code **WELCOME20** still takes 20% off any plan.
+>
+> If you're still timestamping clips by hand, stitching them in order and pulling stills one
+> at a time after a long day in the car, that's the part Investigation Flow does for you, and
+> it logs every step so you can answer "was this edited?" in writing.
+>
+> Use it here: https://www.investigationflow.com/pricing
+>
+> [Your name]
+
+Skip Email 2 for people who already bought: see "Knowing who bought" below.
+
+### E. Video Mistakes sequence (list: Video Checklist)
+
+This list is people who have the video problem today, so the sequence ends at the free trial
+and the discount, not the waitlist.
+
+**Email 1, send immediately. Subject: Your 7 Costly Video Mistakes self-check**
+
+> Hi {{ contact.FIRSTNAME | default : "there" }},
+>
+> Here's your self-check: [Download 7 Costly Video Mistakes (PDF)](https://www.investigationflow.com/downloads/video-mistakes-checklist.pdf)
+>
+> It takes about 10 minutes. Answer Yes, No or Sometimes for each mistake, then check the
+> scorecard on page 5.
+>
+> One question: which of the 7 did you answer "No" to first? Just hit reply.
+>
+> [Your name]
+> Investigation Flow
+
+**Wait 2 days → Email 2. Subject: The mistake adjusters notice first**
+
+> Hi {{ contact.FIRSTNAME | default : "there" }},
+>
+> Of the 7 mistakes, this is the one adjusters spot fastest: the time on the video doesn't
+> match the time in the report.
+>
+> It's usually not your fault. A camera clock drifted, or it was never set after a battery
+> change. But the adjuster doesn't know that. They just see two times that don't agree, and
+> they start wondering what else doesn't.
+>
+> The 2-minute fix: check the date, time and time zone on every camera before each shift.
+> It's Day 2 of the plan in your PDF.
+>
+> [Your name]
+
+**Wait 2 days → Email 3. Subject: 10 hours in the car, then 2 more at the desk**
+
+> Hi {{ contact.FIRSTNAME | default : "there" }},
+>
+> Most investigators I talk to don't mind the surveillance. It's what comes after: renaming
+> 40 clips, burning in timestamps, stitching them in order, pulling stills, stripping audio,
+> exporting again because something was off.
+>
+> That's the part we built Investigation Flow to take off your desk. It timestamps every clip,
+> stitches them in order, removes audio, pulls timestamped stills, blurs faces and plates, and
+> writes an action report of every step from upload to export.
+>
+> Try it on a case you've already closed, so you can compare it with work you know. Your first
+> 25 video conversions are free:
+> https://www.investigationflow.com/download?utm_source=brevo&utm_medium=email&utm_campaign=video-checklist
+>
+> [Your name]
+
+**Wait 3 days → Email 4. Subject: 20% off, if you're ready**
+
+> Hi {{ contact.FIRSTNAME | default : "there" }},
+>
+> If you've tried Investigation Flow and it saved you time, here's 20% off any plan (first
+> month, first year or Lifetime): **WELCOME20**
+>
+> https://www.investigationflow.com/pricing?utm_source=brevo&utm_medium=email&utm_campaign=video-checklist
+>
+> If it didn't, I'd really like to know why. Just reply.
+>
+> [Your name]
+
+### Knowing who bought
+
+Brevo doesn't know who bought in Lemon Squeezy. Until it does, people who already bought will
+still get the discount reminders. To fix it later, send Lemon Squeezy's `order_created` webhook
+(or a Zapier/Make zap) to add buyers to a **Customers** list, and add a step before each
+sales email: **condition "Contact is in list Customers" → if yes, exit**.
+
+### Every email
+
+- Add UTM tags to links in emails (`utm_source=brevo&utm_medium=email&utm_campaign=<list>`) so
+  Google Analytics and PostHog show which email brought people back.
+- Keep them plain: no big header image, one or two links, signed by a person. Plain emails are
+  less likely to land in Gmail's Promotions tab.
+- Send from a person's name ("[Your name] at Investigation Flow") on your own domain, with the
+  domain authenticated in Brevo (Senders, Domains → Authenticate: DKIM, DMARC).
 
 ## 4. Tracking
 
 Each signup fires a GA4 `generate_lead` event (also sent to PostHog) with `lead_list`
-set to `report-kit`, `waitlist`, or `discount` (`location` is `home_popup`). The popup also
-fires `discount_popup_shown` and `discount_popup_dismissed`, so you can see how many people
-see it, close it, or sign up. In GA4 → Admin → Events, mark `generate_lead` as a
+set to `report-kit`, `video-checklist`, `waitlist`, or `discount`, and a `location` such as
+`home_popup`, `home_section` or `report-kit_popup`. Each popup also fires `<list>_popup_shown`
+and `<list>_popup_dismissed` (for example `report-kit_popup_shown`), so you can see how many
+people see it, close it, or sign up. In GA4 → Admin → Events, mark `generate_lead` as a
 **key event** to count it as a conversion.
 
 ## 5. Getting people to the page
@@ -165,8 +281,9 @@ Where the pages are linked on the site today:
 - **Sitemap:** both pages are in `app/sitemap.ts`, so Google can find them.
 - **Each other:** the kit's success screen offers the waitlist, and the waitlist's success
   screen links to the kit.
-- **Not in the top nav or on the homepage** (except the discount section). Add links there if
-  you want more traffic.
+- **Homepage:** the discount popup and the video checklist section.
+- **`/learn` pages:** the report kit popup.
+- **Not in the top nav.** Add links there if you want more traffic.
 
 A lead magnet only works if people see it. Cheap ways to send traffic:
 
@@ -181,10 +298,10 @@ The PDF is generated from `lead-magnet/surveillance-report-kit.html`. After edit
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
-  --no-pdf-header-footer \
+  --no-pdf-header-footer --virtual-time-budget=10000 \
   --print-to-pdf="$PWD/public/downloads/surveillance-report-kit.pdf" \
   "file://$PWD/lead-magnet/surveillance-report-kit.html"
 ```
 
 The new app's placeholder name ("Investigation Flow Reports") lives in `lib/leads.ts`, and
-the feature list on `/waitlist` lives at the top of `app/waitlist/page.tsx`.
+the feature list on `/cases` lives at the top of `app/cases/page.tsx`.

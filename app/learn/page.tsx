@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { LeadMagnetPopup } from "@/components/LeadMagnetOffer";
 import { TUTORIALS, SITE_URL, tutorialThumbnail } from "@/lib/tutorials";
 
 const PAGE_URL = `${SITE_URL}/learn`;
@@ -84,6 +85,8 @@ export default function LearnPage() {
       </section>
 
       <Footer />
+      {/* Report kit popup, a few seconds after landing on any /learn page. */}
+      {process.env.BREVO_REPORT_KIT_LIST_ID && <LeadMagnetPopup magnet="report-kit" />}
     </main>
   );
 }

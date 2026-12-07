@@ -3,12 +3,12 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
 
-const EFFECTIVE_DATE = "November 25, 2026";
+const EFFECTIVE_DATE = "December 4, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Investigation Flow",
   description:
-    "How Investigation Flow handles information across the desktop app and marketing website. The desktop app collects no personal data.",
+    "How Investigation Flow handles information across the desktop app and marketing website. The desktop app never collects your videos, files or case details.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     title: "Privacy Policy | Investigation Flow",
@@ -50,13 +50,13 @@ const SECTIONS: Section[] = [
       {
         type: "ul",
         items: [
-          `Desktop Application: the Investigation Flow software you install and run on your computer. The app itself collects no personal data and transmits nothing to our servers.`,
+          `Desktop Application: the Investigation Flow software you install and run on your computer. Your videos, files and case details stay on your computer. The app connects to the internet to activate and check your license, check for updates, show maps for photos that contain a location, send feedback when you choose to, and, optionally, send anonymous usage statistics (see Sections 4.5 and 4.6).`,
           `Marketing Website: the public website we use to describe and sell Investigation Flow. The website uses analytics tools to help us understand how visitors interact with our pages.`,
         ],
       },
       {
         type: "p",
-        text: `Important: Google Analytics and PostHog are used exclusively on our marketing website. They are not present in the desktop application and have no access to anything you do inside the app.`,
+        text: `Important: Google Analytics is used only on our marketing website and is not present in the desktop application. PostHog is used on our marketing website and, separately, by the desktop app for the optional, anonymous usage statistics described in Section 4.5. Those statistics never include your videos, files, or case details.`,
       },
     ],
   },
@@ -65,21 +65,23 @@ const SECTIONS: Section[] = [
     blocks: [
       {
         type: "p",
-        text: `Within the desktop application, Investigation Flow does not collect, process, or store any personal data. Specifically, the app does not collect:`,
+        text: `Within the desktop application, Investigation Flow never collects the following, unless you choose to include them in feedback you send us (see Section 4.6):`,
       },
       {
         type: "ul",
         items: [
-          `Usage data, analytics, or behavioral information`,
-          `Device identifiers or hardware information`,
-          `Location data`,
-          `In-app content, notes, case files, or other data you create`,
+          `Your videos, photos, or audio`,
+          `File names, folder names, or file paths`,
+          `Project or case names`,
+          `Notes, annotations, or other content you create`,
+          `GPS or other location data (map providers can, however, infer the approximate area shown on a photo location map; see Section 4.6)`,
+          `Any other case details`,
           `Any information beyond what is strictly required to process your purchase`,
         ],
       },
       {
         type: "p",
-        text: `Your in-app activity stays entirely on your device and is never transmitted to our servers.`,
+        text: `Your case files and their contents stay on your device and are never transmitted automatically. They leave your computer only if you attach them to feedback yourself.`,
       },
     ],
   },
@@ -89,7 +91,7 @@ const SECTIONS: Section[] = [
       { type: "h3", text: "4.1 Email Address" },
       {
         type: "p",
-        text: `When you make a purchase, whether a one-time payment or a subscription, your email address is collected as part of the payment process. This is the only personal information we collect from customers. If you sign up on our website for a free resource or a waitlist, we also collect the details you enter there, as described in Section 4.4.`,
+        text: `When you make a purchase, whether a one-time payment or a subscription, your email address is collected as part of the payment process. If you activate a license in the desktop app, the app also sends license information to our license server, as described in Section 4.6. If you sign up on our website for a free resource or a waitlist, we also collect the details you enter there, as described in Section 4.4.`,
       },
       { type: "h3", text: "4.2 Payment Processing" },
       {
@@ -128,6 +130,37 @@ const SECTIONS: Section[] = [
         type: "p",
         text: `When you request a free resource (such as our Surveillance Report Kit), join a product waitlist, or request a discount code on our website, we collect your first name and email address. For a waitlist, we also ask which describes you best (for example, solo investigator or agency owner, or a short description if you choose Other). We use this to send you what you asked for, along with product updates and related tips. These details are stored with our email service provider, Brevo (Sendinblue SAS), which processes them on our behalf. Every email includes an unsubscribe link, and you can ask us to delete your details at any time.`,
       },
+      { type: "h3", text: "4.5 Desktop App Usage Statistics (Optional)" },
+      {
+        type: "p",
+        text: `To help us improve Investigation Flow, the desktop app can send anonymous usage statistics, such as how many videos are converted, which features are used, video file types (for example MP4 or MOV), how long conversions take, and error messages with any file names and paths removed. These statistics are tied to a random ID created on your computer for this purpose only. They are not linked to your name, email address, license key or purchase.`,
+      },
+      {
+        type: "p",
+        text: `These statistics never include your videos, photos, audio, file or folder names, project or case names, notes, location data, or any other case details.`,
+      },
+      {
+        type: "p",
+        text: `This data is processed by PostHog on our behalf and is used only to understand how the app is used and to fix problems. You can turn usage statistics off at any time in the app under Settings → Usage Analytics. Turning it off stops all sending, deletes any statistics still waiting to be sent, and deletes the random ID.`,
+      },
+      { type: "h3", text: "4.6 Other Connections the Desktop App Makes" },
+      {
+        type: "p",
+        text: `Apart from the optional usage statistics in Section 4.5, the desktop app connects to the internet only for the following:`,
+      },
+      {
+        type: "ul",
+        items: [
+          `License activation and checks: When you activate a license, each time the app starts, and every 6 hours while it is open, the app sends your license key, a license device ID, and your computer's name and operating system version (for example, "Jane's MacBook Pro (macOS 15.2)") to our license server, which is hosted by Supabase. The license device ID is a random ID created on your computer; it is not based on your hardware. Our server verifies the license with Lemon Squeezy, our payment and licensing provider, sending it your license key and license device ID but not your computer's name. We store your license key, license device ID, computer name, license type, and the times each device was activated and last checked in, to manage activations and prevent misuse. When you deactivate a device, the app sends the license key and license device ID. If you are offline, license checks are skipped and the app keeps working on your saved license.`,
+          `Update check: Shortly after the app starts, and once a day while it is open, the app downloads a small file from our servers that lists the latest version. No license, identifier, or usage information is included; like any web request, our servers see your IP address. Updates are never downloaded or installed automatically. If one is available, the app offers to open our website in your browser.`,
+          `Send Feedback: Only when you send feedback, the app delivers it to a private Discord channel that we use to receive feedback (Discord Inc. processes it). Feedback includes what you enter (type, subject, message, and, if you choose, your name and email address), any files you attach together with their file names, and any screenshot of the app window you choose to capture, which may show video frames, photos, or file and project names. It also includes technical details: the app version, your operating system and its version, your system language setting, and, if your license is active, your license key and license type. The name and email address you enter are saved on your computer to fill in the form next time. Please don't attach case evidence or anything else you would not want to share.`,
+          `Photo location maps: When you select a photo that contains a GPS location, the app may load a map of that location by downloading map images from OpenStreetMap (street map), or from Esri if you switch to satellite view. The photo's exact coordinates are not sent, but because the map images requested cover the area around the photo's location, these providers can tell the approximate area (within a few hundred metres), along with your IP address. Downloaded map images are cached on your computer.`,
+        ],
+      },
+      {
+        type: "p",
+        text: `The desktop app uses no other analytics or crash-reporting services, and it does not download or install anything automatically. Links in the app, such as to our pricing page, open in your web browser and are covered by the website sections of this Policy.`,
+      },
     ],
   },
   {
@@ -138,10 +171,13 @@ const SECTIONS: Section[] = [
         type: "ul",
         items: [
           `To process payments and deliver access to the Service`,
+          `To activate and verify licenses and prevent license misuse (Section 4.6)`,
+          `To respond to feedback and bug reports you send from the app (Section 4.6)`,
           `To send transactional emails (purchase confirmations, receipts, subscription renewal notices)`,
           `To send marketing emails about Investigation Flow features, updates, and offers`,
           `To provide customer support when you contact us`,
           `To analyze aggregated, anonymized website traffic and improve our marketing site`,
+          `To understand which app features are used and to find and fix problems, using anonymous usage statistics (Section 4.5)`,
         ],
       },
       {
@@ -155,7 +191,7 @@ const SECTIONS: Section[] = [
     blocks: [
       {
         type: "p",
-        text: `We do not operate our own user-data databases. Your email address is held only within the systems of our payment processor and email service provider(s). Website analytics data is stored within the Google Analytics and PostHog platforms, subject to their respective data retention policies.`,
+        text: `Your email address is held within the systems of our payment processor and email service provider(s). License activation records (license key, license device ID, computer name and operating system, license type, and activation and last check-in times) are stored in our license database, hosted by Supabase. Feedback you send from the app is stored in Discord. Website analytics data is stored within the Google Analytics and PostHog platforms, and anonymous desktop app usage statistics are stored within PostHog, each subject to their respective data retention policies.`,
       },
     ],
   },
@@ -170,8 +206,9 @@ const SECTIONS: Section[] = [
       {
         type: "ul",
         items: [
-          `Service Providers: We may share your email with trusted service providers (e.g., payment processors, email delivery platforms) who assist in operating the Service. These providers are contractually required to use your information solely on our behalf.`,
-          `Analytics Platforms: Aggregated, anonymized website usage data is processed by Google Analytics and PostHog as described in Section 4.3. This data is not linked to your identity.`,
+          `Service Providers: We share information with trusted service providers who assist in operating the Service, such as our payment and licensing provider (Lemon Squeezy), our license server host (Supabase), our email service provider (Brevo), and the service we use to receive app feedback (Discord). These providers process your information on our behalf.`,
+          `Map Providers: When the desktop app shows a photo location map, map images are requested from OpenStreetMap or Esri, as described in Section 4.6.`,
+          `Analytics Platforms: Aggregated, anonymized website usage data is processed by Google Analytics and PostHog as described in Section 4.3, and the desktop app's anonymous usage statistics are processed by PostHog as described in Section 4.5. This data is not linked to your identity.`,
           `Legal Requirements: We may disclose information if required by law, court order, or governmental authority, or when disclosure is necessary in good faith to protect our rights or the safety of others.`,
         ],
       },
@@ -182,7 +219,7 @@ const SECTIONS: Section[] = [
     blocks: [
       {
         type: "p",
-        text: `Investigation Flow offers both subscription-based plans and one-time purchase options. Regardless of which you choose, the same data practices apply: we collect only your email address and do not retain any additional personal information on our own systems.`,
+        text: `Investigation Flow offers both subscription-based plans and one-time purchase options. Regardless of which you choose, the same data practices described in this Privacy Policy apply.`,
       },
       {
         type: "p",
@@ -196,6 +233,10 @@ const SECTIONS: Section[] = [
       {
         type: "p",
         text: `We retain your email address for as long as necessary to fulfil the purposes described in this Privacy Policy, including for the duration of your subscription or licence, and for a reasonable period thereafter to comply with legal obligations or resolve disputes.`,
+      },
+      {
+        type: "p",
+        text: `License activation records are kept for as long as your license is valid and for a reasonable period afterwards. You can ask us to delete your license records or feedback you have sent us using the details in Section 15.`,
       },
       {
         type: "p",
@@ -233,8 +274,10 @@ const SECTIONS: Section[] = [
       {
         type: "ul",
         items: [
-          `Contractual necessity: Processing your email address is necessary to fulfil your purchase and deliver the Service.`,
+          `Contractual necessity: Processing your email address is necessary to fulfil your purchase and deliver the Service, and processing your license information (Section 4.6) is necessary to activate and verify your license.`,
+          `Legitimate interests: Responding to feedback you choose to send us from the app, and preventing license misuse.`,
           `Legitimate interests: Sending marketing communications about our own products where you have a reasonable expectation of receiving them as a customer. You may object at any time.`,
+          `Legitimate interests: Processing anonymous desktop app usage statistics (Section 4.5) to maintain and improve the app. You may object at any time by turning them off in the app under Settings → Usage Analytics.`,
           `Consent: Where required by applicable law, we will obtain your consent before sending marketing emails.`,
         ],
       },
@@ -283,8 +326,8 @@ const SECTIONS: Section[] = [
       {
         type: "ul",
         items: [
-          `Identifiers: Email address (collected at point of purchase)`,
-          `Internet or other electronic network activity: Anonymized website usage data via Google Analytics and PostHog (not linked to your identity)`,
+          `Identifiers: Email address (collected at point of purchase); license key, license device ID, computer name, and IP address (through license activation and checks); name and email address, if you include them in feedback`,
+          `Internet or other electronic network activity: Anonymized website usage data via Google Analytics and PostHog, and anonymous desktop app usage statistics via PostHog (feature usage counts, not linked to your identity)`,
           `Commercial information: Records of products purchased`,
         ],
       },
