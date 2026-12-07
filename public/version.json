@@ -1,5 +1,5 @@
 {
-  "latestVersion": "1.3.0",
+  "latestVersion": "1.4.0",
   "downloadUrl": "https://www.investigationflow.com/download",
-  "notes": "Much faster video conversions — large batches finish in a fraction of the time. Effects now clear from the timeline after export, and picture overlays have a new 'Keep for all exports' option."
+  "notes": "A fresh look, close-up stills, Export Quality presets, an Action Report saved with every export, Copy & Rename Videos, and a fix for merged videos losing their sound."
 }
