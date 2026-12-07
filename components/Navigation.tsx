@@ -227,7 +227,9 @@ export default function Navigation() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-hairline shadow-layered animate-fade-in">
+        // Header is h-20 (5rem); cap the panel to the rest of the screen and
+        // let it scroll so the bottom (Download button) stays reachable.
+        <div className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-white border-t border-hairline shadow-layered animate-fade-in">
           <div className="max-w-7xl mx-auto px-6 py-6 space-y-4">
             <div className="border-b border-hairline pb-4">
               <p className="eyebrow-sm pb-1">Products</p>
