@@ -95,6 +95,16 @@ export const analytics = {
     });
   },
 
+  // "Didn't start? Download again" on the download-started screen. Kept separate
+  // from download_started so repeat clicks don't inflate the download count.
+  downloadRetried: (platform: string) => {
+    trackEvent("download_retried", {
+      event_category: "engagement",
+      event_label: `${platform}_app`,
+      platform,
+    });
+  },
+
   // Signed up for a Brevo list: the report kit or the new-app waitlist.
   // generate_lead is GA4's recommended event, so it can be marked as a key event.
   leadSignup: (list: string, location: string) => {
