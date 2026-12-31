@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
 
-const EFFECTIVE_DATE = "September 14, 2026";
+const EFFECTIVE_DATE = "December 31, 2026";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Investigation Flow",
@@ -63,7 +63,7 @@ const SECTIONS: Section[] = [
       { type: "h3", text: "Seats and activation" },
       {
         type: "p",
-        text: `Licenses are sold per computer ("seat"). Your license key activates on the number of computers covered by your purchase. You may move a license between computers at any time by deactivating a computer first. Attempting to activate more computers than your license covers will fail until a seat is freed.`,
+        text: `A Monthly, Yearly, or Lifetime license activates on up to two computers at a time. Team licenses are sold per computer ("seat") and activate on the number of computers purchased. You may move a license between computers at any time by deactivating a computer first. Attempting to activate more computers than your license covers will fail until a seat is freed.`,
       },
       { type: "h3", text: "What this license does not include" },
       {
@@ -111,7 +111,7 @@ const SECTIONS: Section[] = [
       { type: "h3", text: "Lifetime (Version 1)" },
       {
         type: "p",
-        text: `A Lifetime (Version 1) purchase is a one-time payment that includes all Version 1 updates for the covered seat, with no recurring fee. It does not automatically include future major versions released as a separate product, which may require a new purchase or an upgrade fee.`,
+        text: `A Lifetime (Version 1) purchase is a one-time payment that includes all Version 1 updates for up to two computers at a time, with no recurring fee. It does not automatically include future major versions released as a separate product, which may require a new purchase or an upgrade fee.`,
       },
       { type: "h3", text: "Taxes and payment processing" },
       {
