@@ -89,8 +89,9 @@ export default function DownloadContent() {
           )}
 
           <p className="text-sm text-slate-500 mt-10 leading-relaxed">
-            Your license key activates Investigation Flow on the number of computers you
-            purchased. Move it to another machine anytime by deactivating it on the old one first.
+            Your license key activates Investigation Flow on up to two computers, or on every
+            computer your team plan covers. Move it to another machine anytime by deactivating it on
+            the old one first.
           </p>
         </div>
       </section>

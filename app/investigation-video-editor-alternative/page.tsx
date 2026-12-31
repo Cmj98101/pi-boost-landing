@@ -51,7 +51,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can I move my Investigation Flow license to a new computer?",
-    a: "Yes. Each license runs on one computer at a time, but you can move it by deactivating the key on the old machine and activating it on the new one. IVE states its keys are non-transferable and a computer crash may require repurchasing a key.",
+    a: "Yes. Each license runs on up to two computers at a time, and you can move it by deactivating the key on the old machine and activating it on the new one. IVE states its keys are non-transferable and a computer crash may require repurchasing a key.",
   },
   {
     q: "Does Investigation Flow work on Mac?",

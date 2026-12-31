@@ -41,7 +41,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Can I use my license on more than one computer?",
     answer:
-      "Each license runs on one computer at a time. You can move a license to a different computer whenever you need to: just deactivate the license key on the old machine, then activate it on the new one. To run Investigation Flow on multiple computers at the same time, you'll need a license for each.",
+      "Yes. Every Monthly, Yearly, and Lifetime license runs on up to two computers at a time, such as your desktop and your laptop. You can move it to a different computer whenever you need to: just deactivate the license key on the old machine, then activate it on the new one. Need more than two? Team plans are priced per computer, with volume discounts.",
   },
   {
     question: "Can I cancel my subscription anytime?",

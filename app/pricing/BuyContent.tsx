@@ -509,14 +509,14 @@ export default function BuyContent() {
             </h2>
             <p className="text-slate-600 text-sm leading-relaxed">
               The Lifetime (V1) License is a one-time purchase that runs Investigation Flow <strong>Version 1</strong> on
-              {" "}<strong>one computer at a time</strong>, with all Version 1 updates included. No recurring fees. Future
+              {" "}<strong>up to two computers at a time</strong>, with all Version 1 updates included. No recurring fees. Future
               major versions (such as Version 2) are sold separately.
             </p>
             <p className="text-slate-600 text-sm leading-relaxed mt-3">
-              Need to switch machines? You can move the license to a different computer anytime. Just deactivate the
-              license key on the old computer first, then activate it on the new one. Every plan (Monthly, Yearly, and
-              Lifetime) is licensed for <strong>one active computer at a time</strong>; to run Investigation Flow on
-              multiple computers at once, you'll need a license for each.
+              Every plan (Monthly, Yearly, and Lifetime) runs on <strong>up to two computers at a time</strong>, such as
+              your desktop and your laptop. Need to switch machines? Deactivate the license key on the old computer
+              first, then activate it on the new one. Team plans are priced per computer: buy one seat for each
+              computer that will run Investigation Flow.
             </p>
           </div>
 

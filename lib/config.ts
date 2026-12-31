@@ -138,6 +138,7 @@ export const SITE_CONFIG = {
       "One-click still shots",
       "Batch process folders",
       "Windows & Mac",
+      "Use on 2 computers",
     ],
     options: [
       {
@@ -164,7 +165,7 @@ export const SITE_CONFIG = {
         name: "Lifetime (V1)",
         price: 299,
         period: "one-time",
-        description: "One device · all Version 1 updates included",
+        description: "Two computers · all Version 1 updates included",
         support: "Email support",
         highlighted: false,
       },
